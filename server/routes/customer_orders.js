@@ -7,7 +7,11 @@ const {
     createCustomerOrder,
     updateCustomerOrder,
     deleteCustomerOrder,
-    getAllOrders 
+    getAllOrders,
+    // FOR ORDER-TRACKING
+    publicLookupOrder,
+    updateOrderStatus,
+    confirmDelivery
   } = require('../controllers/customer_orders');
 
   router.route('/')
@@ -17,7 +21,11 @@ const {
   router.route('/:id')
   .get(getCustomerOrder)
   .put(updateCustomerOrder) 
-  .delete(deleteCustomerOrder); 
+  .delete(deleteCustomerOrder);
+
+  router.get('public/lookup', publicLookupOrder);
+  router.patch('/:id/status', updateCustomerOrder);
+  router.post('/:id/confirm-delivery', confirmDelivery);
 
 
   module.exports = router;

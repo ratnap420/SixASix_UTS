@@ -2,6 +2,8 @@ const { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient();
 const { validateOrderData, ValidationError } = require('../utills/validation');
 
+const ALLOWED_STATUSES = ['pending', 'processed', 'shipped', 'delivered', 'cancelled'];
+
 async function createCustomerOrder(request, response) {
   try {
     console.log("=== ORDER CREATION REQUEST ===");
@@ -340,6 +342,9 @@ async function getAllOrders(request, response) {
     });
   }
 }
+
+// GET /customer_orders/Lookup?orderId=...&email=...
+// Mengembalikan info minimal order untuk user
 
 module.exports = {
   createCustomerOrder,
