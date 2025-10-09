@@ -82,6 +82,13 @@ const Header = () => {
           </Link>
           <SearchInput />
           <div className="flex gap-x-10">
+            {/* NEW: tombol/tautan Track Order */}
+            <Link
+              href="/track-order"
+              className="btn btn-outline btn-sm whitespace-nowrap"
+            >
+              Track Order
+            </Link>
             <HeartElement wishQuantity={wishQuantity} />
             <CartElement />
           </div>
