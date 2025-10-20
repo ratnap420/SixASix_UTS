@@ -66,6 +66,7 @@ async function createCustomerOrder(request, response) {
     // Create the order with validated data
     const corder = await prisma.customer_order.create({
       data: {
+        orderNumber: await getNextOrderNumber(),
         name: validatedData.name,
         lastname: validatedData.lastname,
         phone: validatedData.phone,
@@ -123,6 +124,14 @@ async function createCustomerOrder(request, response) {
       details: "Failed to create order. Please try again later."
     });
   }
+}
+
+async function getNextOrderNumber() {
+  const last = await prisma.customer_order.findFirst({
+    select: { orderNumber: true },
+    orderBy: { orderNumber: 'desc' },
+  });
+  return (last?.orderNumber || 0) + 1;
 }
 
 async function updateCustomerOrder(request, response) {
@@ -342,9 +351,6 @@ async function getAllOrders(request, response) {
     });
   }
 }
-
-// GET /customer_orders/Lookup?orderId=...&email=...
-// Mengembalikan info minimal order untuk user
 
 module.exports = {
   createCustomerOrder,

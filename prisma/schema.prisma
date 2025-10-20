@@ -54,12 +54,20 @@ model Customer_order {
   apartment   String
   postalCode  String
   dateTime    DateTime?                @default(now())
-  status      String
+  status      OrderStatus              @default(PENDING)
+  orderNumber Int?                     @default(0)
   city        String
   country     String
-  orderNotice String?
   total       Int
   products    customer_order_product[]
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELED
 }
 
 model customer_order_product {

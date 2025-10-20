@@ -2,7 +2,7 @@
 // Role of the component: Classical hero component on home page
 // Name of the component: Hero.tsx
 // Developer: Aleksandar Kuzmanovic
-// Version: 1.0
+// Version: 1.1 (LCP fixed)
 // Component call: <Hero />
 // Input parameters: no input parameters
 // Output: Classical hero component with two columns on desktop and one column on smaller devices
@@ -34,12 +34,18 @@ const Hero = () => {
             </button>
           </div>
         </div>
+
+        {/* ✅ LCP image: jangan lazy, beri fetchPriority & sizes */}
         <Image
           src="/watch for banner.png"
+          alt="Smart watch"
           width={400}
           height={400}
-          alt="smart watch"
+          priority                // <-- penting: tandai sebagai LCP (eager + preload)
+          fetchPriority="high"    // <-- minta browser ambil lebih dulu
+          sizes="(max-width: 1024px) 60vw, 400px" // hint ukuran agar stabil & efisien
           className="max-md:w-[300px] max-md:h-[300px] max-sm:h-[250px] max-sm:w-[250px] w-auto h-auto"
+          style={{ height: "auto", width: "auto" }}
         />
       </div>
     </div>
